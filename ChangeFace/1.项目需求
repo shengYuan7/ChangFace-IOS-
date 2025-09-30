@@ -1,0 +1,24 @@
+1.1项目需求
+我想做一个IOS的app，app名称是“AI换脸”，app的目的是通过AI技术将一个人的脸换成另一个人的脸。换脸功能我们需要调用coze的API。
+
+1.2页面布局
+顶部置顶显示两个图片框，点击图片可以选择本地图片。
+图片下面是一个“换脸”的按钮，点击按钮后，先将图片上传到imgbb api，获得图片的url后，app会调用coze的API，将图片框中的图片进行换脸。
+将换脸后的图片可以放大查看，并保存到本地。
+
+imgbb的API_token:1da2ecd4a7e53830f02db81c42328df0
+coze的API_token:cztei_quPRYLnQahCfm4SXqbcZJMpplVDn9iCvPHxOaAluKSeTfeIF1cwYRDL86xwdMEwmw
+workflow_id:7554799458351120422
+请求：
+curl -X POST 'https://api.coze.cn/v1/workflow/run' \
+-H "Authorization: Bearer cztei_quPRYLnQahCfm4SXqbcZJMpplVDn9iCvPHxOaAluKSeTfeIF1cwYRDL86xwdMEwmw" \
+-H "Content-Type: application/json" \
+-d '{
+  "workflow_id": "7554799458351120422",
+  "parameters": {
+    "Source_URL": "https://img1.baidu.com/it/u=525511675,1690734153&fm=253&app=138&f=JPEG?w=800&h=1173",
+    "Target_URL": "https://q8.itc.cn/q_70/images01/20240626/c3ea6ac121fe45b8b9e863227522ef92.jpeg"
+  }
+}'
+应答:
+{"code":0,"msg":"","data":"{\"content_type\":1,\"data\":\"https://s.coze.cn/t/gSyyLfrRrLQ/\\nsuccess\",\"original_result\":null,\"type_for_model\":2}","debug_url":"https://www.coze.cn/work_flow?execute_id=7554813849758285843&space_id=7552491372059230235&workflow_id=7554799458351120422&execute_mode=2","usage":{"token_count":0,"output_count":0,"input_count":0},"detail":{"logid":"20250928005613FC84AFE887A9D40B215F"}}
